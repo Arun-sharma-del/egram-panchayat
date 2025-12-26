@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital E Gram Panchayat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🏛️ E-Gram Panchayat</div>
+            
+            <ul class="nav-links" id="mainNav" style="display: none;">
+                <!-- User Navigation -->
+                <li class="user-nav hidden"><a href="#" onclick="showSection('search-services')">🔍 Search Services</a></li>
+                <li class="user-nav hidden"><a href="#" onclick="showSection('my-applications')">📋 My Applications</a></li>
+                <li class="user-nav hidden"><a href="#" onclick="showSection('my-profile')">👤 My Profile</a></li>
+                
+                <!-- Staff Navigation -->
+                <li class="staff-nav hidden"><a href="#" onclick="showSection('staff-services')">📋 View Services</a></li>
+                <li class="staff-nav hidden"><a href="#" onclick="showSection('staff-applications')">⚡ Manage Applications</a></li>
+                
+                <!-- Officer/Admin Navigation -->
+                <li class="officer-nav hidden"><a href="#" onclick="showSection('admin-services')">⚙️ Manage Services</a></li>
+                <li class="officer-nav hidden"><a href="#" onclick="showSection('admin-applications')">📊 All Applications</a></li>
+            </ul>
+
+            <div class="auth-section">
+                <div class="user-info" id="userInfo">
+                    <span id="userName">User Name</span>
+                    <span class="user-role" id="userRole">USER</span>
+                </div>
+                <button class="btn btn-secondary" id="loginBtn" onclick="showLogin()">Login</button>
+                <button class="btn btn-primary" id="registerBtn" onclick="showRegister()">Register</button>
+                <button class="btn btn-danger hidden" id="logoutBtn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Digital E-Gram Panchayat</h1>
+                <p>Empowering rural governance through digital transformation. Apply for government services online, track applications, and stay updated.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="showRegister()">Get Started</button>
+                    <button class="btn btn-secondary" onclick="showLogin()">Login</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Services Section (User) -->
+    <section class="dashboard-section container" id="search-services">
+        <div class="section-header">
+            <h2>🔍 Search Services</h2>
+            <p>Find and apply for government services</p>
+        </div>
+        
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" class="search-input" id="serviceSearchInput" placeholder="Search for services..." onkeyup="searchServices()">
+                <button class="btn btn-primary" onclick="searchServices()">Search</button>
+            </div>
+        </div>
+
+        <div class="services-grid" id="availableServices"></div>
+    </section>
+
+    <!-- My Applications Section (User) -->
+    <section class="dashboard-section container" id="my-applications">
+        <div class="section-header">
+            <h2>📋 My Applications</h2>
+            <p>Track the status of your submitted applications</p>
+        </div>
+
+        <div class="data-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Service Type</th>
+                        <th>Application Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="userApplicationsTable">
+                    <tr><td colspan="4" class="loading">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- My Profile Section (User) -->
+    <section class="dashboard-section container" id="my-profile">
+        <div class="section-header">
+            <h2>👤 My Profile</h2>
+            <p>Manage your personal information</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <h3 id="profileName">User Name</h3>
+                <p id="profileEmail">user@email.com</p>
+            </div>
+
+            <form id="profileForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profileNameInput">Full Name</label>
+                        <input type="text" id="profileNameInput" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="profilePhoneInput">Phone Number</label>
+                        <input type="tel" id="profilePhoneInput" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="profileAddressInput">Address</label>
+                    <textarea id="profileAddressInput" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Staff Services Section -->
+    <section class="dashboard-section container" id="staff-services">
+        <div class="section-header">
+            <h2>📋 Available Services</h2>
+            <p>View all government services</p>
+        </div>
+        <div class="services-grid" id="staffServicesGrid"></div>
+    </section>
+
+    <!-- Staff Applications Management -->
+    <section class="dashboard-section container" id="staff-applications">
+        <div class="section-header">
+            <h2>⚡ Manage Applications</h2>
+            <p>Review and update application status</p>
+        </div>
+
+        <div class="data-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="staffApplicationsTable">
+                    <tr><td colspan="5" class="loading">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Admin Services Management -->
+    <section class="dashboard-section container" id="admin-services">
+        <div class="section-header">
+            <h2>⚙️ Manage Services</h2>
+            <p>Create, update, and delete services</p>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <button class="btn btn-success" onclick="showCreateServiceModal()">+ Create New Service</button>
+        </div>
+
+        <div class="services-grid" id="adminServicesGrid"></div>
+    </section>
+
+    <!-- Admin Applications Management -->
+    <section class="dashboard-section container" id="admin-applications">
+        <div class="section-header">
+            <h2>📊 All Applications</h2>
+            <p>View and manage all applications</p>
+        </div>
+
+        <div class="data-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Service</th>
+                        <th>Email</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminApplicationsTable">
+                    <tr><td colspan="6" class="loading">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Digital E-Gram Panchayat. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔐 Login</h2>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginRole">Login As</label>
+                    <select id="loginRole" class="form-control" required>
+                        <option value="">Select Role</option>
+                        <option value="user">Citizen</option>
+                        <option value="staff">Staff Member</option>
+                        <option value="officer">Officer/Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📝 Register</h2>
+                <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            </div>
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Phone</label>
+                        <input type="tel" id="registerPhone" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerAddress">Address</label>
+                    <textarea id="registerAddress" class="form-control" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Application Modal -->
+    <div class="modal" id="applicationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="applicationTitle">Apply for Service</h2>
+                <span class="close" onclick="closeModal('applicationModal')">&times;</span>
+            </div>
+            <form id="applicationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="applicantName">Applicant Name</label>
+                        <input type="text" id="applicantName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="applicantPhone">Phone</label>
+                        <input type="tel" id="applicantPhone" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="applicantAddress">Address</label>
+                    <textarea id="applicantAddress" class="form-control" rows="2" required></textarea>
+                </div>
+                <div id="dynamicFields"></div>
+                <div class="form-group">
+                    <label for="documents">Upload Documents</label>
+                    <input type="file" id="documents" class="form-control" multiple accept=".pdf,.jpg,.jpeg,.png">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create/Edit Service Modal -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="serviceModalTitle">Create Service</h2>
+                <span class="close" onclick="closeModal('serviceModal')">&times;</span>
+            </div>
+            <form id="serviceForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serviceName">Service Name</label>
+                        <input type="text" id="serviceName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceCategory">Category</label>
+                        <select id="serviceCategory" class="form-control" required>
+                            <option value="">Select</option>
+                            <option value="certificate">Certificate</option>
+                            <option value="license">License</option>
+                            <option value="tax">Tax</option>
+                            <option value="scheme">Scheme</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="serviceDescription">Description</label>
+                    <textarea id="serviceDescription" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serviceFee">Fee (₹)</label>
+                        <input type="number" id="serviceFee" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceProcessingTime">Processing Days</label>
+                        <input type="number" id="serviceProcessingTime" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="serviceRequirements">Requirements</label>
+                    <textarea id="serviceRequirements" class="form-control" rows="2"></textarea>
+                </div>
+                <input type="hidden" id="serviceId" value="">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Save Service</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Our JavaScript files -->
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
